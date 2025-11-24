@@ -126,6 +126,8 @@ class Zombie:
 
     def build_behavior_tree(self):
         # 여기를 채우시오.
+        #목표 지점을 생성하는 액션 노드를 생성
+        a1 = Action('Set Target Location', self.set_target_location(1000,1000))
         pass
 
 
