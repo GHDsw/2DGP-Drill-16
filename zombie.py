@@ -129,6 +129,9 @@ class Zombie:
         #목표 지점을 생성하는 액션 노드를 생성
         a1 = Action('Set Target Location', self.set_target_location(1000,1000))
         a2 = Action('Move To Target', self.move_to(0.5))
+
+        root = move_to_target_sequence = Sequence('Move To Target Sequence', a1, a2)
+        self.bt=BehaviorTree(root)
         pass
 
 
