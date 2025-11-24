@@ -108,7 +108,8 @@ class Zombie:
 
     def move_to(self, r=0.5):
         # 여기를 채우시오.
-        self.move_little_to(self.tx, self.ty)
+        self.state = 'Walk' # 디버그 출력
+        self.move_little_to(self.tx, self.ty) #목적지로 조금 이동
         pass
 
 
