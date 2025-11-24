@@ -112,6 +112,10 @@ class Zombie:
         # 여기를 채우시오.
         self.state = 'Walk' # 디버그 출력
         self.move_little_to(self.tx, self.ty) #목적지로 조금 이동
+        if self.distance_less_than(self.tx, self.ty, self.x, self.y, r):
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.RUNNING
         pass
 
 
