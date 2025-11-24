@@ -92,6 +92,8 @@ class Zombie:
 
     def distance_less_than(self, x1, y1, x2, y2, r):
         # 여기를 채우시오.
+        distance2 = (x1 - x2) **2 + (y1 - y2) **2
+        return distance2 < (PIXEL_PER_METER * r)**2
         pass
 
 
