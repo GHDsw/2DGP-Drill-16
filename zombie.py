@@ -97,13 +97,18 @@ class Zombie:
 
 
     def move_little_to(self, tx, ty):
-        # 여기를 채우시오.
+        #frame_time을 이용한 이동 거리 계산
+        distance = RUN_SPEED_PPS * game_framework.frame_time
+        self.dir = math.atan2(ty - self.y, tx - self.x) # 목표 지점으로의 각도 계산
+        self.x += distance * math.cos(self.dir)
+        self.y += distance * math.sin(self.dir)
         pass
 
 
 
     def move_to(self, r=0.5):
         # 여기를 채우시오.
+        self.move_little_to(self.tx, self.ty)
         pass
 
 
