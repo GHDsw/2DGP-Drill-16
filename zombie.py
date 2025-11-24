@@ -82,6 +82,10 @@ class Zombie:
 
     def set_target_location(self, x=None, y=None):
         # 여기를 채우시오.
+        if not x or not y:
+            raise ValueError('set_target_location requires x and y')
+        self.tx, self.ty = x, y
+        return BehaviorTree.SUCCESS
         pass
 
 
