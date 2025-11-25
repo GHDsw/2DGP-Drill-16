@@ -128,7 +128,10 @@ class Zombie:
         a2 = Action('Move to', self.move_to)
         a3 = Action('Set random location', self.set_random_location)
 
-        root = wander = Sequence('Wander', a3, a2)
+        c1 = Condition('소년이 근처에 있는가?', self.if_boy_nearby, 7)
+        a4 = Action('소년한테 접근', self.move_to_boy)
+
+        root = chase_boy = Sequence('소년을 추적', c1, a4)
 
         self.bt = BehaviorTree(root)
 
