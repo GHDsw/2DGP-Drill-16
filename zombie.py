@@ -58,6 +58,7 @@ class Zombie:
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
         # fill here
+        self.bt.run()
 
 
     def draw(self):
@@ -79,53 +80,36 @@ class Zombie:
         if group == 'zombie:ball':
             self.ball_count += 1
 
-
     def set_target_location(self, x=None, y=None):
-        # 여기를 채우시오.
         if not x or not y:
-            raise ValueError('set_target_location requires x and y')
+            raise ValueError('Location should be given')
         self.tx, self.ty = x, y
         return BehaviorTree.SUCCESS
-        pass
-
-
 
     def distance_less_than(self, x1, y1, x2, y2, r):
-        # 여기를 채우시오.
-        distance2 = (x1 - x2) **2 + (y1 - y2) **2
-        return distance2 < (PIXEL_PER_METER * r)**2
-        pass
-
-
+        distance2 = (x1 - x2) ** 2 + (y1 - y2) ** 2
+        return distance2 < (PIXEL_PER_METER * r) ** 2
 
     def move_little_to(self, tx, ty):
-        #frame_time을 이용한 이동 거리 계산
+        self.dir = math.atan2(ty - self.y, tx - self.x)
         distance = RUN_SPEED_PPS * game_framework.frame_time
-        self.dir = math.atan2(ty - self.y, tx - self.x) # 목표 지점으로의 각도 계산
         self.x += distance * math.cos(self.dir)
         self.y += distance * math.sin(self.dir)
-        pass
-
-
 
     def move_to(self, r=0.5):
-        # 여기를 채우시오.
-        self.state = 'Walk' # 디버그 출력
-        self.move_little_to(self.tx, self.ty) #목적지로 조금 이동
+        self.state = 'Walk'
+        self.move_little_to(self.tx, self.ty)
         if self.distance_less_than(self.tx, self.ty, self.x, self.y, r):
             return BehaviorTree.SUCCESS
         else:
             return BehaviorTree.RUNNING
-        pass
-
-
 
     def set_random_location(self):
-        # 여기를 채우시오.
-        pass
+        self.tx, self.ty = random.randint(100, 1280 - 100), random.randint(100, 1024 - 100)
+        return BehaviorTree.SUCCESS
 
 
-    def is_boy_nearby(self, distance):
+    def if_boy_nearby(self, distance):
         # 여기를 채우시오.
         pass
 
@@ -139,15 +123,14 @@ class Zombie:
         # 여기를 채우시오.
         pass
 
-
     def build_behavior_tree(self):
-        # 여기를 채우시오.
-        #목표 지점을 생성하는 액션 노드를 생성
-        a1 = Action('Set Target Location', self.set_target_location(1000,1000))
-        a2 = Action('Move To Target', self.move_to(0.5))
+        a1 = Action('Set target location', self.set_target_location, 1000, 1000)
+        a2 = Action('Move to', self.move_to)
+        a3 = Action('Set random location', self.set_random_location)
 
-        root = move_to_target_sequence = Sequence('Move To Target Sequence', a1, a2)
-        self.bt=BehaviorTree(root)
-        pass
+        root = wander = Sequence('Wander', a3, a2)
+
+        self.bt = BehaviorTree(root)
+
 
 
