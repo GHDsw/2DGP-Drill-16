@@ -51,6 +51,9 @@ class Zombie:
 
         self.build_behavior_tree()
 
+        self.patrol_locations = [(43, 274), (1118, 274), (1050, 494), (575, 804), (235, 991), (575, 804), (1050, 494),
+                                 (1118, 274)]
+        self.loc_no = 0
 
     def get_bb(self):
         return self.x - 50, self.y - 50, self.x + 50, self.y + 50
@@ -125,10 +128,10 @@ class Zombie:
         else:
             return BehaviorTree.RUNNING
 
-
     def get_patrol_location(self):
-        # 여기를 채우시오.
-        pass
+        self.tx, self.ty = self.patrol_locations[self.loc_no]
+        self.loc_no = (self.loc_no + 1) % len(self.patrol_locations)
+        return BehaviorTree.SUCCESS
 
     def build_behavior_tree(self):
         a1 = Action('Set target location', self.set_target_location, 1000, 1000)
@@ -145,6 +148,9 @@ class Zombie:
         # 각 seqence들을 하나의 behavior tree로 결합
         # 우선 순위에 따라 sequence들을 선택하여 실행
         root = chase_or_wander = Selector('추적 또는 배회', chase_boy, wander)
+
+        a5 = Action('순찰 위치 가져오기', self.get_patrol_location)
+        root = patrol = Sequence('순찰', a5, a2)
 
         self.bt = BehaviorTree(root)
 
