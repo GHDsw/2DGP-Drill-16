@@ -5,6 +5,7 @@ import math
 import game_framework
 import game_world
 from behavior_tree import BehaviorTree, Action, Sequence, Condition, Selector
+import common
 
 
 # zombie Run Speed
@@ -108,11 +109,11 @@ class Zombie:
         self.tx, self.ty = random.randint(100, 1280 - 100), random.randint(100, 1024 - 100)
         return BehaviorTree.SUCCESS
 
-
     def if_boy_nearby(self, distance):
-        # 여기를 채우시오.
-        pass
-
+        if self.distance_less_than(common.boy.x, common.boy.y, self.x, self.y, distance):
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.FAIL
 
     def move_to_boy(self, r=0.5):
         # 여기를 채우시오.
