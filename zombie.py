@@ -140,9 +140,19 @@ class Zombie:
         distance = RUN_SPEED_PPS * game_framework.frame_time
         self.x += distance * math.cos(self.dir)
         self.y += distance * math.sin(self.dir)
+        if self.distance_less_than(common.boy.x, common.boy.y, self.x, self.y, r):
+            return BehaviorTree.RUNNING
+        else:
+            return BehaviorTree.SUCCESS
 
     def ball_count_campare(self):
         if self.ball_count < common.boy.ball_count:
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.FAIL
+
+    def ball_count_compare_reverse(self):
+        if self.ball_count > common.boy.ball_count:
             return BehaviorTree.SUCCESS
         else:
             return BehaviorTree.FAIL
@@ -158,15 +168,17 @@ class Zombie:
         c1 = Condition('소년이 근처에 있는가?', self.if_boy_nearby, 7)
 
         c2 = Condition('소년 공이 많음', self.ball_count_campare)
-        #c3 = Condition('좀비 공이 많음', self.ball_count_compare_reverse)
+        c3 = Condition('좀비 공이 많음', self.ball_count_compare_reverse)
 
         a4 = Action('추적', self.move_to_boy)
         a5 = Action('도망', self.runaway_from_boy)
 
         root = runaway = Sequence('도망', c2, a5)
-        root = chase_boy = Sequence('추적', c1, a4)
+        root = chase_boy = Sequence('추적', c3, a4)
 
-        root = compete = Sequence('경쟁', c1, runaway)
+        root = compare = Selector('공 갯수 비교', runaway, chase_boy)
+
+        root = compete = Sequence('경쟁', c1, compare)
 
         # 각 seqence들을 하나의 behavior tree로 결합
         # 우선 순위에 따라 sequence들을 선택하여 실행
