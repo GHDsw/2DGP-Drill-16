@@ -142,17 +142,24 @@ class Zombie:
         root = wander = Sequence('Wander', a3, a2)
 
         c1 = Condition('소년이 근처에 있는가?', self.if_boy_nearby, 7)
-        a4 = Action('소년한테 접근', self.move_to_boy)
-        root = chase_boy = Sequence('소년을 추적', c1, a4)
+
+        c2 = Condition('좀비 공이 많음', self.ball_count_campare)
+        c3 = Condition('소년 공이 많음', self.ball_count_compare_reverse)
+
+        a4 = Action('추적', self.move_to_boy)
+        a5 = Action('도망', self.runaway_from_boy)
+
+        root = runaway = Sequence('도망', c2, a5)
+        root = chase_boy = Sequence('추적', c3, a4)
 
         # 각 seqence들을 하나의 behavior tree로 결합
         # 우선 순위에 따라 sequence들을 선택하여 실행
         root = chase_or_wander = Selector('추적 또는 배회', chase_boy, wander)
 
-        a5 = Action('순찰 위치 가져오기', self.get_patrol_location)
-        root = patrol = Sequence('순찰', a5, a2)
-
-        root = chase_or_patrol = Selector('추적 또는 순찰', chase_boy, patrol)
+        # a5 = Action('순찰 위치 가져오기', self.get_patrol_location)
+        # root = patrol = Sequence('순찰', a5, a2)
+        #
+        # root = chase_or_patrol = Selector('추적 또는 순찰', chase_boy, patrol)
 
         self.bt = BehaviorTree(root)
 
