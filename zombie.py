@@ -116,8 +116,12 @@ class Zombie:
             return BehaviorTree.FAIL
 
     def move_to_boy(self, r=0.5):
-        # 여기를 채우시오.
-        pass
+        self.state = 'Walk'
+        self.move_little_to(common.boy.x, common.boy.y)
+        if self.distance_less_than(common.boy.x, common.boy.y, self.x, self.y, r):
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.RUNNING
 
 
     def get_patrol_location(self):
